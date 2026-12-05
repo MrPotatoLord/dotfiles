@@ -18,6 +18,7 @@ map("n", "İ", "<C-u>zz")
 map("v", "J", ":m '>+1<CR>gv=gv")
 map("v", "K", ":m '<-2<CR>gv=gv")
 
+map("t", "<C-ş>", "<C-\\><C-n>", { desc = "Terminal exit terminal mode" })
 -- paste in visual mode
 map("x", "<leader>p", '"_dP')
 
