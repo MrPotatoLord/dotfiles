@@ -1,17 +1,15 @@
 return {
   {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
     opts = {
       registries = {
         "github:mason-org/mason-registry",
-        "github:Crashdummyy/mason-registry",
       },
       ensure_installed = {
-        "typescript_language_server",
+        "typescript-language-server",
         "some-sass-language-server",
         "prettier",
-        -- "csharp-language-server",
-        "roslyn",
+        "roslyn-language-server",
       },
     },
   },

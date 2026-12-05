@@ -1,9 +1,16 @@
 return {
   { "folke/which-key.nvim", lazy = false },
-  { "github/copilot.vim", lazy = false },
+  {
+    "github/copilot.vim",
+    lazy = false,
+    init = function()
+      vim.g.copilot_enabled = false -- start disabled; use :Copilot enable to turn on
+    end,
+  },
+  { "vyfor/cord.nvim", lazy = false },
   {
     "stevearc/conform.nvim",
-    event = "BufWritePre", -- uncomment for format on save
+    -- event = "BufWritePre", -- uncomment for format on save
     opts = require "configs.conform",
   },
 
@@ -32,6 +39,16 @@ return {
       },
     },
     auto_install = true,
+  },
+  {
+    "hrsh7th/nvim-cmp",
+    opts = function(_, opts)
+      local cmp = require "cmp"
+
+      -- Override specific mappings in the existing NvChad config
+      -- opts.mapping["<C-j>"] = cmp.mapping.select_next_item()
+      -- opts.mapping["<C-k>"] = cmp.mapping.select_prev_item()
+    end,
   },
 
   -- {
