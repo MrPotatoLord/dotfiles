@@ -1,12 +1,12 @@
 return {
   { "folke/which-key.nvim", lazy = false },
-  {
-    "github/copilot.vim",
-    lazy = false,
-    init = function()
-      vim.g.copilot_enabled = false -- start disabled; use :Copilot enable to turn on
-    end,
-  },
+  -- {
+  --   "github/copilot.vim",
+  --   lazy = false,
+  --   init = function()
+  --     vim.g.copilot_enabled = false -- start disabled; use :Copilot enable to turn on
+  --   end,
+  -- },
   { "vyfor/cord.nvim", lazy = false },
   {
     "stevearc/conform.nvim",
@@ -48,6 +48,8 @@ return {
       -- Override specific mappings in the existing NvChad config
       -- opts.mapping["<C-j>"] = cmp.mapping.select_next_item()
       -- opts.mapping["<C-k>"] = cmp.mapping.select_prev_item()
+      opts.mapping["<C-k>"] = cmp.mapping.confirm { select = true }
+      opts.mapping["<CR>"] = nil
     end,
   },
 

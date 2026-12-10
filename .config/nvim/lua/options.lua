@@ -2,6 +2,7 @@ require "nvchad.options"
 
 -- add yours here!
 vim.opt.relativenumber = true
+vim.o.winbar = "%t"
 -- local o = vim.o
 -- o.cursorlineopt ='both' -- to enable cursorline!
 vim.wo.foldmethod = "expr"
@@ -13,5 +14,17 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
   callback = function()
     vim.hl.on_yank()
+  end,
+})
+
+-- Automatically enter insert (terminal) mode when switching to or opening a terminal
+vim.api.nvim_create_autocmd({ "TermOpen", "BufEnter", "WinEnter" }, {
+  desc = "Enter insert mode in terminal buffers",
+  group = vim.api.nvim_create_augroup("terminal-auto-insert", { clear = true }),
+  pattern = "term://*",
+  callback = function()
+    if vim.bo.buftype == "terminal" then
+      vim.cmd.startinsert()
+    end
   end,
 })

@@ -14,11 +14,18 @@ map("n", ",", ";")
 map("n", "i", "<C-d>zz")
 map("n", "İ", "<C-u>zz")
 
+-- exit terminal mode
+map("t", "<C-ş>", "<C-\\><C-n>", { desc = "Terminal exit terminal mode" })
+
+-- cycle nvim tab pages with PageUp/PageDown in every mode
+map({ "n", "i", "v", "s", "o", "c", "t" }, "<PageDown>", "<cmd>tabnext<cr>", { desc = "Tab next" })
+map({ "n", "i", "v", "s", "o", "c", "t" }, "<PageUp>", "<cmd>tabprevious<cr>", { desc = "Tab previous" })
+map({ "n", "i", "v", "s", "o", "c", "t" }, "<C-PageUp>", "<cmd>tabnew | terminal<cr><cmd>startinsert<cr>", { desc = "Tab new with terminal" })
+
 -- carry text in visual mode
 map("v", "J", ":m '>+1<CR>gv=gv")
 map("v", "K", ":m '<-2<CR>gv=gv")
 
-map("t", "<C-ş>", "<C-\\><C-n>", { desc = "Terminal exit terminal mode" })
 -- paste in visual mode
 map("x", "<leader>p", '"_dP')
 
@@ -58,6 +65,7 @@ nomap("n", "<leader>ds")
 nomap({ "x", "n" }, "gra")
 nomap("n", "<leader>n")
 nomap("n", "<leader>rn")
+map("i", "<C-k>", "<Nop>")
 -- local function my_on_attach(bufnr)
 --   local vimp = require "vimp"
 --   local treeapi = require "nvim-tree.api"
